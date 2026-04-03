@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Untuk Nanaaa 🌸💙</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #fbc2eb, #a6c1ee);
+    overflow: hidden;
+}
+
+.container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+.card {
+    background: rgba(255,255,255,0.9);
+    backdrop-filter: blur(10px);
+    padding: 30px;
+    border-radius: 25px;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.25);
+    max-width: 330px;
+    text-align: center;
+    z-index: 2;
+    animation: fadeIn 1s ease;
+}
+
+@keyframes fadeIn {
+    from {opacity: 0; transform: translateY(20px);}
+    to {opacity: 1; transform: translateY(0);}
+}
+
+h1 {
+    font-size: 22px;
+}
+
+#text {
+    font-size: 16px;
+    color: #555;
+    min-height: 60px;
+    margin-top: 10px;
+    transition: all 0.3s;
+}
+
+button {
+    margin-top: 12px;
+    padding: 10px 18px;
+    border: none;
+    border-radius: 25px;
+    background: linear-gradient(45deg, #ff7b85, #ff9a9e);
+    color: white;
+    cursor: pointer;
+    transition: 0.3s;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+button:hover {
+    transform: scale(1.08);
+}
+
+.blue {
+    background: linear-gradient(45deg, #6ea8fe, #89c2ff);
+}
+
+.flower {
+    position: absolute;
+    font-size: 20px;
+    animation: fall linear infinite;
+}
+
+@keyframes fall {
+    0% {
+        transform: translateY(-10vh) rotate(0deg);
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+.hug {
+    font-size: 45px;
+    animation: pop 0.5s ease;
+}
+
+@keyframes pop {
+    from {transform: scale(0);}
+    to {transform: scale(1);}
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <div class="card">
+        <h1>Hai Nanaaa 🌸</h1>
+        <div id="text"></div>
+
+        <button onclick="nextMessage()">Klik pelan-pelan yaa 😊</button>
+        <br>
+        <button onclick="hug()" class="blue">Peluk virtual 🤗</button>
+
+        <div id="extra"></div>
+    </div>
+</div>
+
+<audio id="clickSound" src="https://www.soundjay.com/buttons/sounds/button-16.mp3"></audio>
+
+<script>
+let messages = [
+    "Lagi kerja yaa...",
+    "Aku tau kamu capek 😢",
+    "Tapi kamu tetep jalan terus...",
+    "Dan itu keren banget 💪✨",
+    "Nanaaa...",
+    "Aku bangga sama kamu 🥺💙",
+    "Jangan lupa makan yaa 🌸"
+];
+
+let i = 0;
+
+function playSound() {
+    document.getElementById("clickSound").play();
+}
+
+function typeEffect(text, element) {
+    let index = 0;
+    element.innerHTML = "";
+    let interval = setInterval(() => {
+        element.innerHTML += text[index];
+        index++;
+        if (index >= text.length) clearInterval(interval);
+    }, 35);
+}
+
+function nextMessage() {
+    playSound();
+    if (i < messages.length) {
+        typeEffect(messages[i], document.getElementById("text"));
+        i++;
+    } else {
+        document.getElementById("text").innerHTML =
+        "Semangat terus yaa Nanaaa 💙<br>Aku selalu di sini... diam-diam dukung kamu 🌸";
+    }
+}
+
+function hug() {
+    playSound();
+    let extra = document.getElementById("extra");
+    extra.innerHTML = "<div class='hug'>🤗💙</div><p>Aku peluk dari jauh yaa... kamu ga sendirian 🌸</p>";
+}
+
+// bunga otomatis
+function createFlowers() {
+    let flower = document.createElement("div");
+    flower.className = "flower";
+    flower.innerText = ["🌸","🌼","🌷"][Math.floor(Math.random()*3)];
+    flower.style.left = Math.random() * 100 + "vw";
+    flower.style.animationDuration = (Math.random() * 3 + 4) + "s";
+    document.body.appendChild(flower);
+
+    setTimeout(() => {
+        flower.remove();
+    }, 7000);
+}
+
+setInterval(createFlowers, 300);
+</script>
+
+</body>
+</html>
